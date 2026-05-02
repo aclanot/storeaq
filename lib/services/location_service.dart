@@ -1,0 +1,47 @@
+import 'package:geolocator/geolocator.dart';
+
+class UserLocation {
+  const UserLocation({
+    required this.latitude,
+    required this.longitude,
+  });
+
+  final double latitude;
+  final double longitude;
+}
+
+class LocationService {
+  Future<UserLocation> currentLocation() async {
+    final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      throw LocationException('Location services are disabled.');
+    }
+
+    var permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+    }
+
+    if (permission == LocationPermission.denied) {
+      throw LocationException('Location permission was denied.');
+    }
+    if (permission == LocationPermission.deniedForever) {
+      throw LocationException('Location permission is permanently denied.');
+    }
+
+    final position = await Geolocator.getCurrentPosition();
+    return UserLocation(
+      latitude: position.latitude,
+      longitude: position.longitude,
+    );
+  }
+}
+
+class LocationException implements Exception {
+  LocationException(this.message);
+
+  final String message;
+
+  @override
+  String toString() => message;
+}

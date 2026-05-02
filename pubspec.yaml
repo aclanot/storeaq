@@ -1,0 +1,26 @@
+name: clearance_deals_canada
+description: Browse Canadian clearance deals by retailer, nearby store, category, discount, and search.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cached_network_image: ^3.4.1
+  cupertino_icons: ^1.0.8
+  geolocator: ^13.0.2
+  http: ^1.2.2
+  package_info_plus: ^8.1.2
+  shared_preferences: ^2.3.3
+  url_launcher: ^6.3.1
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

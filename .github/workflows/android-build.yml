@@ -1,0 +1,68 @@
+name: Android Build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Ensure platform files
+        run: flutter create --no-pub --platforms=android,ios --org com.clearancedeals.canada .
+
+      - name: Add mobile location permissions
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          text = manifest.read_text()
+          if "ACCESS_FINE_LOCATION" not in text:
+              text = text.replace(
+                  "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">",
+                  "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">\n"
+                  "    <uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" />\n"
+                  "    <uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" />",
+              )
+              manifest.write_text(text)
+
+          plist = Path("ios/Runner/Info.plist")
+          text = plist.read_text()
+          if "NSLocationWhenInUseUsageDescription" not in text:
+              text = text.replace(
+                  "</dict>",
+                  "    <key>NSLocationWhenInUseUsageDescription</key>\n"
+                  "    <string>Clearance Deals Canada uses your location to sort nearby stores.</string>\n"
+                  "</dict>",
+              )
+              plist.write_text(text)
+          PY
+
+      - name: Flutter pub get
+        run: flutter pub get
+
+      - name: Flutter test
+        run: flutter test
+
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: clearance-deals-canada-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
