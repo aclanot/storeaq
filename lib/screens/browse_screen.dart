@@ -8,10 +8,7 @@ import 'retailer_selection_screen.dart';
 import 'store_list_screen.dart';
 
 class BrowseScreen extends StatefulWidget {
-  const BrowseScreen({
-    super.key,
-    required this.dependencies,
-  });
+  const BrowseScreen({super.key, required this.dependencies});
 
   final AppDependencies dependencies;
 

@@ -45,7 +45,8 @@ class DealCard extends StatelessWidget {
                           imageUrl: imageUrl,
                           fit: BoxFit.cover,
                           placeholder: (_, __) => const _ImagePlaceholder(),
-                          errorWidget: (_, __, ___) => const _ImagePlaceholder(),
+                          errorWidget: (_, __, ___) =>
+                              const _ImagePlaceholder(),
                         ),
                 ),
               ),
@@ -67,7 +68,8 @@ class DealCard extends StatelessWidget {
                         ),
                         IconButton(
                           onPressed: onFavorite,
-                          tooltip: isFavorite ? 'Remove favorite' : 'Save favorite',
+                          tooltip:
+                              isFavorite ? 'Remove favorite' : 'Save favorite',
                           icon: Icon(
                             isFavorite ? Icons.favorite : Icons.favorite_border,
                           ),
@@ -102,16 +104,15 @@ class DealCard extends StatelessWidget {
                         if (deal.originalPrice != null)
                           Text(
                             moneyLabel(deal.originalPrice),
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  decoration: TextDecoration.lineThrough,
-                                ),
+                            style:
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      decoration: TextDecoration.lineThrough,
+                                    ),
                           ),
                         if (deal.discountPercent > 0)
                           Chip(
                             visualDensity: VisualDensity.compact,
-                            label: Text(
-                              '${deal.discountPercent.round()}% off',
-                            ),
+                            label: Text('${deal.discountPercent.round()}% off'),
                           ),
                       ],
                     ),
@@ -120,8 +121,10 @@ class DealCard extends StatelessWidget {
                       spacing: 8,
                       runSpacing: 4,
                       children: [
-                        if (deal.stock != null) _MetaChip('Stock ${deal.stock}'),
-                        if (deal.aisle.isNotEmpty) _MetaChip('Aisle ${deal.aisle}'),
+                        if (deal.stock != null)
+                          _MetaChip('Stock ${deal.stock}'),
+                        if (deal.aisle.isNotEmpty)
+                          _MetaChip('Aisle ${deal.aisle}'),
                         if (deal.sizes.isNotEmpty)
                           _MetaChip('Sizes ${deal.sizes.take(4).join(', ')}'),
                       ],
@@ -144,10 +147,7 @@ class _MetaChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      label,
-      style: Theme.of(context).textTheme.bodySmall,
-    );
+    return Text(label, style: Theme.of(context).textTheme.bodySmall);
   }
 }
 
@@ -159,7 +159,10 @@ class _ImagePlaceholder extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return ColoredBox(
       color: colors.surfaceContainerHighest,
-      child: Icon(Icons.image_not_supported_outlined, color: colors.onSurfaceVariant),
+      child: Icon(
+        Icons.image_not_supported_outlined,
+        color: colors.onSurfaceVariant,
+      ),
     );
   }
 }

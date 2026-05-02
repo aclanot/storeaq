@@ -6,10 +6,7 @@ import '../models/saved_deal.dart';
 import '../widgets/deal_card.dart';
 
 class FavoritesScreen extends StatefulWidget {
-  const FavoritesScreen({
-    super.key,
-    required this.dependencies,
-  });
+  const FavoritesScreen({super.key, required this.dependencies});
 
   final AppDependencies dependencies;
 

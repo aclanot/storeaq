@@ -81,9 +81,9 @@ class _StoreListScreenState extends State<StoreListScreen> {
       setState(() => _location = location);
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.toString())),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(error.toString())));
     }
   }
 
@@ -159,7 +159,9 @@ class _StoreListScreenState extends State<StoreListScreen> {
                           .map(
                             (value) => DropdownMenuItem(
                               value: value,
-                              child: Text(value == 'all' ? 'Everywhere' : '$value km'),
+                              child: Text(
+                                value == 'all' ? 'Everywhere' : '$value km',
+                              ),
                             ),
                           )
                           .toList(),

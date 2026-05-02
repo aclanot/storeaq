@@ -38,7 +38,9 @@ class Deal {
       category: _string(json['category'] ?? json['department']),
       currentPrice: _money(json['currentPrice'] ?? json['price']),
       originalPrice: _money(json['originalPrice'] ?? json['regularPrice']),
-      percentOff: _double(json['pct'] ?? json['percentOff'] ?? json['discount']),
+      percentOff: _double(
+        json['pct'] ?? json['percentOff'] ?? json['discount'],
+      ),
       stock: _int(json['stock'] ?? json['quantity']),
       url: url,
       image: _string(json['image'] ?? json['imageUrl'] ?? json['img']),
@@ -112,7 +114,10 @@ int? _int(Object? value) {
 List<String> _sizes(Object? value) {
   if (value == null) return const [];
   if (value is List) {
-    return value.map((item) => item.toString().trim()).where(_notEmpty).toList();
+    return value
+        .map((item) => item.toString().trim())
+        .where(_notEmpty)
+        .toList();
   }
   return value
       .toString()

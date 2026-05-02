@@ -38,9 +38,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _clearCache() async {
     await widget.dependencies.cache.clearCache();
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Cache cleared.')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Cache cleared.')));
   }
 
   @override

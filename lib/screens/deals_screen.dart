@@ -154,7 +154,8 @@ class _DealsScreenState extends State<DealsScreen> {
                   children: [
                     Expanded(
                       child: DropdownButtonFormField<String>(
-                        value: _categories.contains(_category) ? _category : 'All',
+                        initialValue:
+                            _categories.contains(_category) ? _category : 'All',
                         decoration: const InputDecoration(
                           labelText: 'Category',
                           border: OutlineInputBorder(),
@@ -178,7 +179,7 @@ class _DealsScreenState extends State<DealsScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: DropdownButtonFormField<DealSort>(
-                        value: _sort,
+                        initialValue: _sort,
                         decoration: const InputDecoration(
                           labelText: 'Sort',
                           border: OutlineInputBorder(),

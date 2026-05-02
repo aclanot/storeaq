@@ -3,11 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/retailer.dart';
 
 class RetailerCard extends StatelessWidget {
-  const RetailerCard({
-    super.key,
-    required this.retailer,
-    required this.onTap,
-  });
+  const RetailerCard({super.key, required this.retailer, required this.onTap});
 
   final Retailer retailer;
   final VoidCallback onTap;

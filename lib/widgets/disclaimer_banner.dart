@@ -16,7 +16,11 @@ class DisclaimerBanner extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
-              Icon(Icons.info_outline, size: 18, color: colors.onSecondaryContainer),
+              Icon(
+                Icons.info_outline,
+                size: 18,
+                color: colors.onSecondaryContainer,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

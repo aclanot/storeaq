@@ -5,7 +5,8 @@ import 'package:http/http.dart' as http;
 import '../models/retailer.dart';
 
 class ClearanceApiService {
-  ClearanceApiService({http.Client? client}) : _client = client ?? http.Client();
+  ClearanceApiService({http.Client? client})
+      : _client = client ?? http.Client();
 
   static const _baseApiUrl = 'https://clearancecheck.ca/api/clearance';
 
@@ -19,21 +20,21 @@ class ClearanceApiService {
     required Retailer retailer,
     required String storeId,
   }) {
-    final uri = Uri.parse(_baseApiUrl).replace(
-      queryParameters: {
-        'retailer': retailer.id,
-        'store': storeId,
-      },
-    );
+    final uri = Uri.parse(
+      _baseApiUrl,
+    ).replace(queryParameters: {'retailer': retailer.id, 'store': storeId});
     return _get(uri);
   }
 
   Future<String> _get(Uri uri) async {
     // TODO: Replace unofficial endpoint usage with an approved API if available.
-    final response = await _client.get(uri, headers: {
-      'Accept': 'application/json',
-      'User-Agent': 'Clearance Deals Canada/1.0 respectful mobile client',
-    }).timeout(const Duration(seconds: 20));
+    final response = await _client.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'User-Agent': 'Clearance Deals Canada/1.0 respectful mobile client',
+      },
+    ).timeout(const Duration(seconds: 20));
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw ClearanceApiException(

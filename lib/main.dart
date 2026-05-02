@@ -12,10 +12,7 @@ Future<void> main() async {
 }
 
 class ClearanceDealsApp extends StatefulWidget {
-  const ClearanceDealsApp({
-    super.key,
-    required this.preferences,
-  });
+  const ClearanceDealsApp({super.key, required this.preferences});
 
   final SharedPreferences preferences;
 

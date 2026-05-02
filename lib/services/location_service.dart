@@ -1,10 +1,7 @@
 import 'package:geolocator/geolocator.dart';
 
 class UserLocation {
-  const UserLocation({
-    required this.latitude,
-    required this.longitude,
-  });
+  const UserLocation({required this.latitude, required this.longitude});
 
   final double latitude;
   final double longitude;

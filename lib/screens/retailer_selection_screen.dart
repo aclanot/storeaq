@@ -6,10 +6,7 @@ import '../widgets/disclaimer_banner.dart';
 import '../widgets/retailer_card.dart';
 
 class RetailerSelectionScreen extends StatelessWidget {
-  const RetailerSelectionScreen({
-    super.key,
-    required this.onSelected,
-  });
+  const RetailerSelectionScreen({super.key, required this.onSelected});
 
   final ValueChanged<Retailer> onSelected;
 

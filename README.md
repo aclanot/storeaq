@@ -20,14 +20,10 @@ Install Flutter stable, then run:
 
 ```bash
 flutter pub get
-flutter create --platforms=android,ios --org com.clearancedeals.canada .
 flutter test
 ```
 
-After platform files are generated, ensure Android and iOS location permission strings are present if Flutter did not merge them automatically:
-
-- Android: `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION`
-- iOS: `NSLocationWhenInUseUsageDescription`
+Android and iOS platform files are committed. Android build requires a local Android SDK.
 
 ## Build APK Locally
 

@@ -19,7 +19,9 @@ class FavoritesRepository {
     for (final item in encoded) {
       try {
         favorites.add(
-          SavedDeal.fromJson(Map<String, dynamic>.from(jsonDecode(item) as Map)),
+          SavedDeal.fromJson(
+            Map<String, dynamic>.from(jsonDecode(item) as Map),
+          ),
         );
       } catch (_) {
         continue;
@@ -72,10 +74,7 @@ class FavoritesRepository {
     await _save(withoutExisting);
   }
 
-  Future<void> remove({
-    required Retailer retailer,
-    required Deal deal,
-  }) async {
+  Future<void> remove({required Retailer retailer, required Deal deal}) async {
     final favorites = await list();
     await _save(
       favorites
@@ -91,5 +90,6 @@ class FavoritesRepository {
     );
   }
 
-  String _favoriteKey(Retailer retailer, Deal deal) => '${retailer.id}:${deal.id}';
+  String _favoriteKey(Retailer retailer, Deal deal) =>
+      '${retailer.id}:${deal.id}';
 }
